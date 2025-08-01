@@ -32,6 +32,8 @@ class MiricsSource(SoapyConnectorSource):
                 "bufflen": "bufflen",
                 "buffers": "buffers",
                 "asyncbuffers": "asyncBuffs",
+                "if_freq": "if_freq",
+                "bandwidth": "bandwidth",
             }
         )
         return mappings
@@ -62,6 +64,27 @@ class AsyncBuffsOptions(DropdownEnum):
 
     def __str__(self):
         return self.value
+        
+class LowIFOptions(DropdownEnum):
+    MIRISDR_IF_ZERO = "0"
+    MIRISDR_IF_450KHZ  = "450000"
+    MIRISDR_IF_1620KHZ = "1620000"
+    MIRISDR_IF_2048KHZ = "2048000"
+
+    def __str__(self):
+        return self.value
+        
+class BWOptions(DropdownEnum):
+    MIRISDR_BW_200KHZ = "200000"
+    MIRISDR_BW_300KHZ = "300000"
+    MIRISDR_BW_600KHZ = "600000"
+    MIRISDR_BW_1536000KHZ = "1536000"
+    MIRISDR_BW_5MHZ = "5000000"
+    MIRISDR_BW_6MHZ = "6000000"
+    MIRISDR_BW_8MHZ = "8000000"
+    MIRISDR_BW_MAX = "14000000"
+    def __str__(self):
+        return self.value
 
 class MiricsDeviceDescription(SoapyConnectorDeviceDescription):
     def getName(self):
@@ -89,10 +112,20 @@ class MiricsDeviceDescription(SoapyConnectorDeviceDescription):
                 "Async USB buffers, default=0",
                 AsyncBuffsOptions,
             ),
+            DropdownInput(
+                "if_freq",
+                "Low IF frequency (default ZERO_IF)",
+                LowIFOptions,
+            ),
+            DropdownInput(
+                "bandwidth",
+                "Badwidth (default 8MHz)",
+                BWOptions,
+            ),
         ]
 
     def getDeviceOptionalKeys(self):
-        return super().getDeviceOptionalKeys() + ["bias_tee", "offset_tune", "bufflen", "buffers", "asyncbuffers"]
+        return super().getDeviceOptionalKeys() + ["bias_tee", "offset_tune", "bufflen", "buffers", "asyncbuffers", "if_freq", "bandwidth"]
 
     def getProfileOptionalKeys(self):
-        return super().getProfileOptionalKeys() + ["bias_tee", "offset_tune", "bufflen" "buffers", "asyncbuffers"]
+        return super().getProfileOptionalKeys() + ["bias_tee", "offset_tune", "bufflen" "buffers", "asyncbuffers", "if_freq", "bandwidth"]
